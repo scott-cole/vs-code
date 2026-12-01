@@ -1,47 +1,94 @@
 # vscode-config
 
-Portable snapshot of my VS Code setup, so a fresh machine can be configured in one command.
+Portable snapshot of my VS Code setup, tuned for a Primeagen-style workflow: Vim motions via `vscode-neovim`, Telescope-style search via `Code Telescope`, and fast file hopping via `VSCode Harpoon`.
 
-## Why this exists alongside built-in Settings Sync
+## What's included
 
-VS Code's built-in Settings Sync (sign in with GitHub) is the primary mechanism and
-handles live, continuous sync. This repo is a backup path for when that isn't available —
-locked-down work machines, a different sign-in account, corporate proxy blocking OAuth,
-or simply wanting to see the config as reviewable text in git.
+- **Vim motions**: [`asvetliakov.vscode-neovim`](https://marketplace.visualstudio.com/items?itemName=asvetliakov.vscode-neovim) (real Neovim backend)
+- **Search**: [`guichina.code-telescope`](https://marketplace.visualstudio.com/items?itemName=guichina.code-telescope)
+- **Harpoon**: [`tobias-z.vscode-harpoon`](https://marketplace.visualstudio.com/items?itemName=tobias-z.vscode-harpoon)
+- VS Code `settings.json`, `keybindings.json`, and extension list
 
-## Restoring on the work machine
+## Keybindings
 
-```sh
+Leader mappings below are configured in Neovim config (guarded by `vim.g.vscode`) so they work with `vscode-neovim`:
+
+| Keys | Action |
+|---|---|
+| `<leader>sf` | Search files (Code Telescope) |
+| `<leader>sg` | Search grep/workspace text (Code Telescope) |
+| `<leader>a` | Add current file to Harpoon |
+| `<leader>h` | Open Harpoon menu/quick pick |
+| `<leader>1..4` | Jump to Harpoon file 1-4 |
+| `<leader>e` | Toggle file tree/sidebar |
+| `<leader>fe` | Focus file explorer |
+
+VS Code keybindings also include:
+
+| Keys | Action |
+|---|---|
+| `Ctrl+E` / `Cmd+E` | Toggle sidebar/file tree |
+
+> Note: `vscode-neovim` uses your Neovim install/config. The VSCode-specific leader mappings should live in your Neovim config inside a `if vim.g.vscode then ... end` block.
+
+Example Neovim mapping block:
+
+```lua
+if vim.g.vscode then
+  local vscode = require('vscode')
+  local map = function(mode, lhs, cmd)
+    vim.keymap.set(mode, lhs, function() vscode.action(cmd) end, { silent = true })
+  end
+
+  map('n', '<leader>sf', 'code-telescope.fuzzy.file')
+  map('n', '<leader>sg', 'code-telescope.fuzzy.wsText')
+  map('n', '<leader>a',  'vscode-harpoon.addEditor')
+  map('n', '<leader>h',  'vscode-harpoon.editorQuickPick')
+  map('n', '<leader>1',  'vscode-harpoon.gotoEditor1')
+  map('n', '<leader>2',  'vscode-harpoon.gotoEditor2')
+  map('n', '<leader>3',  'vscode-harpoon.gotoEditor3')
+  map('n', '<leader>4',  'vscode-harpoon.gotoEditor4')
+  map('n', '<leader>e',  'workbench.action.toggleSidebarVisibility')
+  map('n', '<leader>fe', 'workbench.files.action.focusFilesExplorer')
+end
+```
+
+## Restoring on another machine
+
+### macOS / Linux
+
+```bash
 git clone https://github.com/scott-cole/vs-code.git ~/dev/vscode-config
 cd ~/dev/vscode-config
 ./restore.sh
 ```
 
-The repo is public, so that clone needs no credentials — useful on locked-down
-machines where you can't add an SSH key. If you'd rather it be private, clone with
-SSH instead: `git clone git@github.com:scott-cole/vs-code.git`.
+`restore.sh` detects macOS vs Linux, backs up existing config, restores `User/`, and installs extensions from `extensions.txt`.
 
-`restore.sh` detects macOS vs Linux, backs up any existing config first, then installs
-the extensions listed in `extensions.txt`.
+### Windows
 
-On Windows, copy `User/` over `%APPDATA%\Code\User` manually and run the extension loop
-from `extensions.txt` by hand.
+Copy `User/` to `%APPDATA%\Code\User` manually, then install extensions from `extensions.txt`:
 
-## After changing settings on the personal machine
+```powershell
+Get-Content extensions.txt | ForEach-Object { code --install-extension $_ }
+```
 
-```sh
+## After changing settings
+
+### macOS / Linux
+
+```bash
 ./sync.sh
 git add -A && git commit -m "update vscode config" && git push
 ```
 
-## Things that do NOT travel
+### Windows
 
-- **Fonts.** VS Code syncs the *name* of the font, not the file. Install the font on
-  every machine or `editor.fontFamily` silently falls back:
-  ```sh
-  brew install --cask font-jetbrains-mono-nerd-font
-  ```
-- **`node_modules`-dependent behaviour.** `typescript.tsdk` points at each project's
-  own TypeScript, so no action needed, but the setting only takes effect once VS Code
-  prompts you to "Use Workspace Version" inside a project.
-- **Sign-ins** for GitLens, Console Ninja, and similar extensions.
+Copy `%APPDATA%\Code\User\settings.json` and `keybindings.json` back into `User/`, update `extensions.txt` with `code --list-extensions | sort`, then commit and push.
+
+## Notes
+
+- **Neovim required** for `vscode-neovim`. Install Neovim and make sure `nvim` is on PATH, or set `vscode-neovim.neovimExecutablePaths.*` in settings.
+- **Fonts not synced**. Install JetBrainsMono Nerd Font on each machine or the font setting will fall back.
+- **Sign-ins not synced** (GitLens, Console Ninja, etc.).
+- VS Code built-in Settings Sync is still useful for live sync; this repo is the portable/reviewable backup.
