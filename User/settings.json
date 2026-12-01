@@ -140,5 +140,18 @@
   "breadcrumbs.enabled": false,
   "workbench.list.smoothScrolling": false,
   "terminal.integrated.smoothScrolling": false,
-  "workbench.editor.revealIfOpen": true
+  "workbench.editor.revealIfOpen": true,
+  "editor.accessibilitySupport": "off",
+  "editor.codeLens": false,
+  "editor.renderWhitespace": "none",
+  "editor.guides.indentation": false,
+  "editor.guides.bracketPairs": false,
+  "editor.bracketPairColorization.enabled": false,
+  "workbench.enableExperiments": false,
+  "workbench.tips.enabled": false,
+  "extensions.autoUpdate": false,
+  "problems.decorations.enabled": false,
+  "telemetry.telemetryLevel": "off",
+  "git.enabled": true,
+  "editor.hover.delay": 300
 }
