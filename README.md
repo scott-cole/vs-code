@@ -6,7 +6,7 @@ Portable snapshot of my VS Code setup, tuned for a Primeagen-style workflow: Vim
 
 - **Vim motions**: [`asvetliakov.vscode-neovim`](https://marketplace.visualstudio.com/items?itemName=asvetliakov.vscode-neovim) (real Neovim backend)
 - **Search**: [`guichina.code-telescope`](https://marketplace.visualstudio.com/items?itemName=guichina.code-telescope)
-- **Harpoon**: [`tobias-z.vscode-harpoon`](https://marketplace.visualstudio.com/items?itemName=tobias-z.vscode-harpoon)
+- **Harpoon**: built into [`guichina.code-telescope`](https://marketplace.visualstudio.com/items?itemName=guichina.code-telescope)
 - VS Code `settings.json`, `keybindings.json`, and extension list
 
 ## Keybindings
@@ -18,7 +18,7 @@ Leader mappings below are configured in Neovim config (guarded by `vim.g.vscode`
 | `<leader>sf` | Search files (Code Telescope) |
 | `<leader>sg` | Search grep/workspace text (Code Telescope) |
 | `<leader>a` | Add current file to Harpoon |
-| `<leader>h` | Open Harpoon menu/quick pick |
+| `<leader>h` | Open Harpoon menu (Code Telescope) |
 | `<leader>1..4` | Jump to Harpoon file 1-4 |
 | `<leader>e` | Toggle file tree/sidebar |
 | `<leader>fe` | Focus file explorer |
@@ -42,12 +42,12 @@ if vim.g.vscode then
 
   map('n', '<leader>sf', 'code-telescope.fuzzy.file')
   map('n', '<leader>sg', 'code-telescope.fuzzy.wsText')
-  map('n', '<leader>a',  'vscode-harpoon.addEditor')
-  map('n', '<leader>h',  'vscode-harpoon.editorQuickPick')
-  map('n', '<leader>1',  'vscode-harpoon.gotoEditor1')
-  map('n', '<leader>2',  'vscode-harpoon.gotoEditor2')
-  map('n', '<leader>3',  'vscode-harpoon.gotoEditor3')
-  map('n', '<leader>4',  'vscode-harpoon.gotoEditor4')
+  map('n', '<leader>a',  'code-telescope.harpoon.addFile')
+  map('n', '<leader>h',  'code-telescope.fuzzy.harpoon')
+  map('n', '<leader>1',  'code-telescope.harpoon.gotoFile1')
+  map('n', '<leader>2',  'code-telescope.harpoon.gotoFile2')
+  map('n', '<leader>3',  'code-telescope.harpoon.gotoFile3')
+  map('n', '<leader>4',  'code-telescope.harpoon.gotoFile4')
   map('n', '<leader>e',  'workbench.action.toggleSidebarVisibility')
   map('n', '<leader>fe', 'workbench.files.action.focusFilesExplorer')
 end

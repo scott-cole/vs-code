@@ -8,7 +8,6 @@ esbenp.prettier-vscode
 formulahendry.auto-rename-tag
 guichina.code-telescope
 streetsidesoftware.code-spell-checker
-tobias-z.vscode-harpoon
 usernamehw.errorlens
 wallabyjs.console-ninja
 wix.vscode-import-cost
