@@ -192,6 +192,9 @@
   "editor.scrollbar.horizontalScrollbarSize": 0,
   "zenMode.hideStatusBar": true,
   "zenMode.hideLineNumbers": true,
-  "zenMode.centerLayout": true,
-  "zenMode.fullScreen": true
+  "zenMode.centerLayout": false,
+  "zenMode.fullScreen": true,
+  "workbench.editor.centeredLayoutAutoResize": false,
+  "editor.wordWrap": "off",
+  "editor.wordWrapColumn": 0
 }
