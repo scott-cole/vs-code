@@ -176,5 +176,9 @@
   "typescript.disableAutomaticTypeAcquisition": true,
   "npm.fetchOnlinePackageInfo": false,
   "git.autorefresh": true,
-  "git.untrackedChanges": "mixed"
+  "git.untrackedChanges": "mixed",
+  "workbench.layoutControl.enabled": false,
+  "workbench.editor.editorActionsLocation": "hidden",
+  "workbench.activityBar.location": "hidden",
+  "window.customTitleBarVisibility": "windowed"
 }
