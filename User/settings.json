@@ -67,8 +67,11 @@
     "showSingleEditorCursorMoves": true
   },
   "search.exclude": {
-    "**bower_components": true,
-    "**/node_modules": true
+    "**/node_modules": true,
+    "**/bower_components": true,
+    "**/dist": true,
+    "**/build": true,
+    "**/.next": true
   },
   "search.useIgnoreFiles": false,
   "terminal.integrated.fontSize": 14,
@@ -152,5 +155,26 @@
   "problems.decorations.enabled": false,
   "telemetry.telemetryLevel": "off",
   "git.enabled": true,
-  "editor.hover.delay": 300
+  "editor.hover.delay": 300,
+  "files.watcherExclude": {
+    "**/.git/objects/**": true,
+    "**/.git/subtree-cache/**": true,
+    "**/node_modules/**": true,
+    "**/dist/**": true,
+    "**/build/**": true,
+    "**/.next/**": true,
+    "**/coverage/**": true
+  },
+  "search.followSymlinks": false,
+  "files.exclude": {
+    "**/.DS_Store": true
+  },
+  "workbench.editor.enablePreview": false,
+  "workbench.editor.enablePreviewFromQuickOpen": false,
+  "editor.inlayHints.enabled": "offUnlessPressed",
+  "typescript.tsserver.maxTsServerMemory": 2048,
+  "typescript.disableAutomaticTypeAcquisition": true,
+  "npm.fetchOnlinePackageInfo": false,
+  "git.autorefresh": true,
+  "git.untrackedChanges": "mixed"
 }
