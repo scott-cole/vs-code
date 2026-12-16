@@ -180,5 +180,18 @@
   "workbench.layoutControl.enabled": false,
   "workbench.editor.editorActionsLocation": "hidden",
   "workbench.activityBar.location": "hidden",
-  "window.customTitleBarVisibility": "windowed"
+  "window.customTitleBarVisibility": "windowed",
+  "zenMode.showTabs": "none",
+  "editor.lineNumbers": "off",
+  "editor.glyphMargin": false,
+  "editor.folding": false,
+  "editor.renderLineHighlight": "none",
+  "editor.hideCursorInOverviewRuler": true,
+  "editor.overviewRulerLanes": 0,
+  "editor.scrollbar.verticalScrollbarSize": 0,
+  "editor.scrollbar.horizontalScrollbarSize": 0,
+  "zenMode.hideStatusBar": true,
+  "zenMode.hideLineNumbers": true,
+  "zenMode.centerLayout": true,
+  "zenMode.fullScreen": true
 }
